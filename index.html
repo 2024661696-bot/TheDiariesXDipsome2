@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>The Diaries X Dipsome</title>
+
+  <link rel="shortcut icon" href="about-img.png">
+  <link rel="stylesheet" href="bootstrap.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css">
+  <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+
+  <style>
+    /* =========================
+       HEADER SHOPPING CART
+    ========================= */
+
+    .user_option .cart_link {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+      font-size: 18px;
+      text-decoration: none;
+    }
+
+    .user_option .cart_link i {
+      color: #ffffff;
+      font-size: 18px;
+    }
+
+    .user_option .cart-count {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      background-color: #ffbe33;
+      color: #222831;
+      border-radius: 50%;
+      min-width: 20px;
+      height: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 0 4px;
+    }
+
+    /* =========================
+       MENU ADD TO CART BUTTON
+    ========================= */
+
+    .food_section .box .options button.add-to-cart {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border: none;
+      border-radius: 50%;
+      background-color: #ffbe33;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      padding: 0;
+      outline: none;
+      box-shadow: none;
+      transition: 0.3s;
+    }
+
+    .food_section .box .options button.add-to-cart i {
+      color: #ffffff;
+      font-size: 17px;
+      display: inline-block;
+    }
+
+    .food_section .box .options button.add-to-cart:hover {
+      background-color: #e69c00;
+    }
+
+    /* =========================
+       SHOPPING CART SECTION
+    ========================= */
+
+    .cart_section {
+      padding: 70px 0;
+      background: #f5f5f5;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #ffffff;
+      color: #222831;
+      padding: 15px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+    }
+
+    .cart-item-name {
+      font-weight: bold;
+    }
+
+    .cart-item button {
+      border: none;
+      background: #dc3545;
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .cart-item button:hover {
+      background: #bb2d3b;
+    }
+
+    .cart-total {
+      text-align: right;
+      margin-top: 25px;
+      color: #222831;
+    }
+
+    .cart-total h4 {
+      font-weight: bold;
+    }
+
+    .cart-buttons {
+      text-align: right;
+      margin-top: 15px;
+    }
+
+    .cart-buttons button {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 5px;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+
+    .clear-cart {
+      background: #dc3545;
+      color: #ffffff;
+    }
+
+    .checkout-cart {
+      background: #ffbe33;
+      color: #222831;
+    }
+
+    .checkout-cart:hover {
+      background: #e69c00;
+    }
+
+    @media (max-width: 576px) {
+      .cart-item {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<script>
+(function () {
+
+    function runFooterClock() {
+
+        const dateBox = document.getElementById("footer-date");
+        const timeBox = document.getElementById("footer-time");
+
+        if (!dateBox || !timeBox) {
+            console.log("Footer clock elements not found!");
+            return;
+        }
+
+        const now = new Date();
+
+        dateBox.innerText = now.toLocaleDateString("en-MY", {
+            weekday: "long",
+            day: "2-digit",
+            month: "long",
+            year: "numeric",
+            timeZone: "Asia/Kuching"
+        });
+
+        timeBox.innerText = now.toLocaleTimeString("en-MY", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true,
+            timeZone: "Asia/Kuching"
+        });
+
+    }
+
+    runFooterClock();
+
+    setInterval(runFooterClock, 1000);
+
+})();
+</script>
+<!-- =========================
+     HERO AND HEADER
+========================= -->
+
+<div class="hero_area">
+
+  <div class="bg-box">
+    <img src="hero-bg.jpg" alt="">
+  </div>
+
+  <header class="header_section">
+    <div class="container">
+
+      <nav class="navbar navbar-expand-lg custom_nav-container">
+
+        <a class="navbar-brand" href="index.html">
+          <span>The Diaries X Dipsome</span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+          data-toggle="collapse"
+          data-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+          <ul class="navbar-nav mx-auto">
+
+            <li class="nav-item active">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="menu.html">Menu</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="book.html">Book Table</a>
+            </li>
+            <li class="nav-item">
+             <a class="nav-link" href="contact&review.html">
+               Contact & Reviews
+    </a>
+</li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SLIDER -->
+
+  <section class="slider_section">
+
+    <div id="customCarousel1" class="carousel slide" data-ride="carousel">
+
+      <div class="carousel-inner">
+
+        <div class="carousel-item active">
+          <div class="container">
+            <div class="row">
+              <div class="col-md-7 col-lg-6">
+
+                <div class="detail-box">
+                  <h1>Tempat Cerita Bermula</h1>
+
+                  <div class="btn-box">
+                    <a href="#menu" class="btn1">Order Now</a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="container">
+            <div class="row">
+              <div class="col-md-7 col-lg-6">
+
+                <div class="detail-box">
+                  <h1>Western and Drinks Spot</h1>
+
+                  <p>⏰ Tuesday - Sunday (4.30 PM - 11.30 PM)</p>
+                  <p>📍 10 A, Jalan Muhibbah Kpg No.6, Kuching</p>
+
+                  <div class="btn-box">
+                    <a href="#menu" class="btn1">Order Now</a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="container">
+        <ol class="carousel-indicators">
+          <li data-target="#customCarousel1" data-slide-to="0" class="active"></li>
+          <li data-target="#customCarousel1" data-slide-to="1"></li>
+        </ol>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- =========================
+     OFFERS
+========================= -->
+
+<section class="offer_section layout_padding-bottom">
+
+  <div class="offer_container">
+    <div class="container">
+      <div class="row">
+
+        <div class="col-md-6">
+          <div class="box">
+
+            <div class="img-box">
+              <img src="o1.jpg" alt="">
+            </div>
+
+            <div class="detail-box">
+              <h5>Tasty Thursdays</h5>
+              <h6><span>20%</span> Off</h6>
+              <a href="#menu">Order Now</a>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="box">
+
+            <div class="img-box">
+              <img src="o2.jpg" alt="">
+            </div>
+
+            <div class="detail-box">
+              <h5>Grill Chicken Chop Days</h5>
+              <h6><span>15%</span> Off</h6>
+              <a href="#menu">Order Now</a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+<!-- =========================
+     FOOD MENU
+========================= -->
+
+<section class="food_section layout_padding-bottom" id="menu">
+
+  <div class="container">
+
+    <div class="heading_container heading_center">
+      <h2>Our Menu</h2>
+    </div>
+
+    <!-- MENU FILTERS -->
+    <ul class="filters_menu">
+      <li class="active" data-filter="*">All</li>
+      <li data-filter=".burger">Grill</li>
+      <li data-filter=".pizza">Dimsum</li>
+      <li data-filter=".pasta">Pasta</li>
+      <li data-filter=".fries">Side</li>
+    </ul>
+
+    <!-- FOOD ITEMS -->
+    <div class="filters-content">
+      <div class="row grid">
+
+        <!-- FOOD 1 -->
+        <div class="col-sm-6 col-lg-4 all pizza">
+          <div class="box">
+            <div>
+              <div class="img-box">
+                <img src="f1.png" alt="Personal Set Original">
+              </div>
+              <div class="detail-box">
+                <h5>Personal Set Original</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOD 2 -->
+        <div class="col-sm-6 col-lg-4 all burger">
+          <div class="box">
+            <div>
+              <div class="img-box">
+                <img src="f2.png" alt="Grill Lamb Chop Single">
+              </div>
+              <div class="detail-box">
+                <h5>Grill Lamb Chop (Single)</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOD 3 -->
+        <div class="col-sm-6 col-lg-4 all pizza">
+          <div class="box">
+            <div>
+              <div class="img-box">
+                <img src="f3.png" alt="Personal Set with Cheese">
+              </div>
+              <div class="detail-box">
+                <h5>Personal Set with Cheese</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOD 4 -->
+        <div class="col-sm-6 col-lg-4 all pasta">
+          <div class="box">
+            <div>
+              <div class="img-box">
+                <img src="f4.png" alt="Spaghetti Bolognese">
+              </div>
+              <div class="detail-box">
+                <h5>Spaghetti Bolognese</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOD 5 -->
+        <div class="col-sm-6 col-lg-4 all fries">
+          <div class="box">
+            <div>
+              <div class="img-box">
+                <img src="f5.png" alt="French Fries">
+              </div>
+              <div class="detail-box">
+                <h5>French Fries</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOD 6 -->
+        <div class="col-sm-6 col-lg-4 all pizza">
+          <div class="box">
+            <div>
+              <div class="img-box">
+                <img src="f6.png" alt="Dimsum Party Set">
+              </div>
+              <div class="detail-box">
+                <h5>Dimsum Party Set</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOD 7 -->
+        <div class="col-sm-6 col-lg-4 all burger">
+          <div class="box">
+            <div>
+              <div class="img-box">
+                <img src="f7.png" alt="Grill Chicken Chop Single">
+              </div>
+              <div class="detail-box">
+                <h5>Grill Chicken Chop (Single)</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOD 8 -->
+        <div class="col-sm-6 col-lg-4 all burger">
+          <div class="box">
+            <div>
+              <div class="img-box">
+                <img src="f8.png" alt="Grill Lamb Chop Double">
+              </div>
+              <div class="detail-box">
+                <h5>Grill Lamb Chop (Double)</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOD 9 -->
+        <div class="col-sm-6 col-lg-4 all pasta">
+          <div class="box">
+            <div>
+              <div class="img-box">
+                <img src="f9.png" alt="Spaghetti Carbonara">
+              </div>
+              <div class="detail-box">
+                <h5>Spaghetti Carbonara</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    </div>
+
+    <!-- ORDER NOW BUTTON -->
+    <div class="btn-box">
+      <a href="menu.html">ORDER NOW</a>
+    </div>
+</section>
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section class="about_section layout_padding" id="about">
+
+  <div class="container">
+    <div class="row">
+
+      <div class="col-md-6">
+        <div class="img-box">
+          <img src="about-img.png" alt="">
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="detail-box">
+
+          <div class="heading_container">
+            <h2>THE DIARIES X DIPSOME</h2>
+          </div>
+
+          <p>
+            Welcome to The Diaries X Dipsome, your spot for delicious
+            western food, dimsum and pasta. Come and enjoy good food
+            while making wonderful memories with us.
+          </p>
+
+          <a href="#menu">Explore Our Menu</a>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+     CUSTOMER REVIEWS
+========================= -->
+
+<section class="client_section layout_padding-bottom">
+
+  <div class="container">
+
+    <div class="heading_container heading_center psudo_white_primary mb_45">
+      <p></p>
+      <p></p>
+      <p></p>
+      <p></p>
+      <h2>What Our Customers Says....</h2>
+    </div>
+
+    <div class="carousel-wrap row">
+
+      <div class="owl-carousel client_owl-carousel">
+
+        <div class="item">
+          <div class="box">
+
+            <div class="detail-box">
+              <p>
+                The food was delicious and the atmosphere was comfortable.
+                Definitely a nice place to enjoy a meal!
+              </p>
+
+              <h6>Alia Nurjeha</h6>
+              <p>Happy Customer</p>
+            </div>
+
+            <div class="img-box">
+              <img src="client1.jpg" alt="" class="box-img">
+            </div>
+
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="box">
+
+            <div class="detail-box">
+              <p>
+                Great food and friendly service. I would love to come
+                back again!
+              </p>
+
+              <h6>Jessenya Nursyahmyna</h6>
+              <p>Happy Customer</p>
+            </div>
+
+            <div class="img-box">
+              <img src="client2.jpg" alt="" class="box-img">
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKOUT RECEIPT POPUP -->
+<div class="booking-modal" id="receiptModal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="receiptTitle"
+     aria-hidden="true">
+
+    <div class="booking-modal-content receipt-content">
+
+        <div class="booking-success-icon">
+            <i class="fa fa-check"></i>
+        </div>
+
+        <h2 id="receiptTitle">Order Confirmed!</h2>
+        <p class="thank-you-text">
+            Thank you for choosing The Diaries X Dipsome!
+        </p>
+
+        <div class="receipt-paper">
+
+            <div class="receipt-header">
+                <h3>THE DIARIES</h3>
+                <h4>X DIPSOME</h4>
+                <p>Tempat cerita bermula.</p>
+                <p>10A, Jalan Muhibbah, Kuching</p>
+                <p>Tel: +60 18-986 2146</p>
+            </div>
+
+            <div class="receipt-divider"></div>
+
+            <div class="receipt-meta">
+                <p>RECEIPT NO:
+                    <strong id="receiptNumber"></strong>
+                </p>
+                <p>DATE:
+                    <strong id="receiptDate"></strong>
+                </p>
+                <p>TIME:
+                    <strong id="receiptTime"></strong>
+                </p>
+            </div>
+
+            <div class="receipt-divider"></div>
+
+            <h4 class="receipt-items-heading">ORDER SUMMARY</h4>
+
+            <div id="receiptItems"></div>
+
+            <div class="receipt-divider"></div>
+
+            <div class="receipt-total">
+                <span>TOTAL</span>
+                <strong>RM <span id="receiptTotal">0.00</span></strong>
+            </div>
+
+            <div class="receipt-divider"></div>
+
+            <div class="receipt-footer">
+                <strong class="receipt-status">ORDER RECEIVED</strong>
+                <p>Thank you for dining with us!</p>
+                <p>We hope to see you again ♡</p>
+            </div>
+
+        </div>
+
+        <button type="button"
+                class="booking-close-btn"
+                id="closeReceipt">
+            Done
+        </button>
+
+    </div>
+</div>
+<!-- END CHECKOUT RECEIPT POPUP -->
+
+<!-- Footer Section -->
+  <footer class="footer_section">
+
+    <div class="container">
+
+      <div class="row">
+
+        <!-- Contact Information -->
+        <div class="col-md-4 footer-col">
+
+          <div class="footer_contact">
+
+            <h4>Contact Us</h4>
+
+            <div class="contact_link_box">
+
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=10A%2C%20Jalan%20Muhibbah%2C%20Kampung%20No.%206%2C%2093400%20Kuching%2C%20Sarawak%2C%20Malaysia&destination_place_id=ChIJ8elcZwCn-zERPWj6SoPIW_M"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <i class="fa fa-map-marker" aria-hidden="true"></i>
+
+                <span>
+                  10A, Jalan Muhibbah, Kampung No. 6,
+                  93400 Kuching, Sarawak
+                </span>
+
+              </a>
+
+              <a href="tel:+60189862146">
+
+                <i class="fa fa-phone" aria-hidden="true"></i>
+
+                <span>
+                  Call +60 18-986 2146
+                </span>
+
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Restaurant Information -->
+        <div class="col-md-4 footer-col">
+
+          <div class="footer_detail">
+
+            <a href="index.html" class="footer-logo">
+              The Diaries X Dipsome
+            </a>
+
+            <p>
+              Tempat cerita bermula. Cozy evening spot in
+              Kampung No. 6 serving homestyle Western dishes,
+              signature dim sum mentai, and refreshing drinks.
+            </p>
+
+            <div class="footer_social">
+
+              <a href="https://www.instagram.com/the.diariies/"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <i class="fa fa-instagram" aria-hidden="true"></i>
+
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Opening Hours -->
+        <div class="col-md-4 footer-col">
+
+          <h4>Opening Hours</h4>
+
+          <p>Tuesday – Sunday</p>
+
+          <p>4:30 PM – 11:30 PM</p>
+
+          <p>(Closed on Mondays)</p>
+
+        </div>
+
+      </div>
+
+
+<!-- Copyright and Live Clock -->
+<div class="footer-info">
+
+    <p>
+        &copy; <span id="displayYear"></span>
+        All Rights Reserved By The Diaries X Dipsome
+    </p>
+
+   <div class="footer-clock">
+    <p id="footer-date">Loading...</p>
+    <h6 id="footer-time">Loading...</h6>
+    <small>Malaysia Time (MYT)</small>
+</div>
+</div>
+    </div>
+
+  </footer>
+<!-- =========================
+     REQUIRED SCRIPTS
+========================= -->
+
+<script src="jquery-3.4.1.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+
+<script src="bootstrap.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+<script src="https://unpkg.com/isotope-layout@3.0.4/dist/isotope.pkgd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
+
+<script src="custom.js"></script>
+
+<!-- =========================
+     SHOPPING CART JAVASCRIPT
+========================= -->
+
+<script>
+
+  // Load saved cart from browser
+  let cart = [];
+
+  try {
+    cart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+
+    if (!Array.isArray(cart)) {
+      cart = [];
+    }
+  } catch (error) {
+    cart = [];
+  }
+
+  // Add food to cart
+  document.querySelectorAll(".add-to-cart").forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+      const foodBox = this.closest(".box");
+
+      const foodName = foodBox.querySelector("h5").textContent.trim();
+
+      const priceText = foodBox.querySelector("p").textContent;
+
+      // Find price from menu
+      const priceMatch = priceText.match(/RM\s*(\d+(?:\.\d{1,2})?)/i);
+
+      if (!priceMatch) {
+        alert("Sorry, the food price could not be found.");
+        return;
+      }
+
+      const foodPrice = parseFloat(priceMatch[1]);
+
+      // Check existing food
+      const existingFood = cart.find(function(item) {
+        return item.name === foodName;
+      });
+
+      if (existingFood) {
+
+        existingFood.quantity++;
+
+      } else {
+
+        cart.push({
+          name: foodName,
+          price: foodPrice,
+          quantity: 1
+        });
+
+      }
+
+      saveCart();
+
+      alert(foodName + " added to your cart!");
+
+    });
+
+  });
+
+  // Save cart
+  function saveCart() {
+
+    localStorage.setItem("shoppingCart", JSON.stringify(cart));
+
+    displayCart();
+
+  }
+
+  // Display cart
+  function displayCart() {
+
+    const cartItems = document.getElementById("cart-items");
+
+    const cartCount = document.getElementById("cart-count");
+
+    const cartTotal = document.getElementById("cart-total");
+
+    let total = 0;
+
+    let quantityTotal = 0;
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+
+      cartItems.innerHTML =
+        "<p class='text-center'>Your cart is empty.</p>";
+
+    } else {
+
+      cart.forEach(function(item, index) {
+
+        const subtotal = item.price * item.quantity;
+
+        total += subtotal;
+
+        quantityTotal += item.quantity;
+
+        const itemRow = document.createElement("div");
+
+        itemRow.className = "cart-item";
+
+        const itemName = document.createElement("span");
+
+        itemName.className = "cart-item-name";
+
+        itemName.textContent = item.name;
+
+        const itemDetails = document.createElement("span");
+
+        itemDetails.textContent =
+          "RM " + item.price.toFixed(2) +
+          " × " + item.quantity +
+          " = RM " + subtotal.toFixed(2);
+
+        const removeButton = document.createElement("button");
+
+        removeButton.type = "button";
+
+        removeButton.textContent = "Remove";
+
+        removeButton.addEventListener("click", function() {
+
+          removeItem(index);
+
+        });
+
+        itemRow.appendChild(itemName);
+
+        itemRow.appendChild(itemDetails);
+
+        itemRow.appendChild(removeButton);
+
+        cartItems.appendChild(itemRow);
+
+      });
+
+    }
+
+    cartCount.textContent = quantityTotal;
+
+    cartTotal.textContent = total.toFixed(2);
+
+  }
+
+  // Remove one food item
+  function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    saveCart();
+
+  }
+
+  // Clear entire cart
+  function clearCart() {
+
+    if (cart.length === 0) {
+
+      alert("Your cart is already empty.");
+
+      return;
+
+    }
+
+    if (confirm("Are you sure you want to clear your cart?")) {
+
+      cart = [];
+
+      saveCart();
+
+    }
+
+  }
+
+ 
+// CHECKOUT RECEIPT POPUP
+function checkoutCart() {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty. Please add food first.");
+        return;
+    }
+
+    const receiptModal = document.getElementById("receiptModal");
+    const receiptItems = document.getElementById("receiptItems");
+
+    let total = 0;
+
+    // Generate receipt number
+    const receiptNo = "DXD-" + Date.now().toString().slice(-8);
+
+    document.getElementById("receiptNumber").textContent = receiptNo;
+
+    // Current date and time
+    const now = new Date();
+
+    document.getElementById("receiptDate").textContent =
+        now.toLocaleDateString("en-MY");
+
+    document.getElementById("receiptTime").textContent =
+        now.toLocaleTimeString("en-MY", {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+
+    // Clear previous receipt items
+    receiptItems.innerHTML = "";
+
+    // Display ordered food
+    cart.forEach(function(item) {
+
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        const row = document.createElement("div");
+        row.className = "receipt-item";
+
+        const name = document.createElement("span");
+        name.className = "receipt-item-name";
+        name.textContent = item.name + " x " + item.quantity;
+
+        const price = document.createElement("span");
+        price.className = "receipt-item-price";
+        price.textContent = "RM " + subtotal.toFixed(2);
+
+        row.appendChild(name);
+        row.appendChild(price);
+
+        receiptItems.appendChild(row);
+    });
+
+    // Display total
+    document.getElementById("receiptTotal").textContent =
+        total.toFixed(2);
+
+    // Open receipt
+    receiptModal.classList.add("show");
+    receiptModal.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+}
+
+
+// CLOSE RECEIPT
+function closeReceiptPopup() {
+
+    const receiptModal = document.getElementById("receiptModal");
+
+    receiptModal.classList.remove("show");
+    receiptModal.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+}
+
+
+// Done button
+document.getElementById("closeReceipt").addEventListener("click", function() {
+    closeReceiptPopup();
+});
+
+
+// Click outside receipt
+document.getElementById("receiptModal").addEventListener("click", function(event) {
+
+    if (event.target === this) {
+        closeReceiptPopup();
+    }
+
+});
+
+
+// Escape key
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeReceiptPopup();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+  <!-- Site Metas -->
+  <meta name="keywords" content="The Diaries X Dipsome, Kuching, Western Food, Dimsum Mentai" />
+  <meta name="description" content="Book a table at The Diaries X Dipsome, Kampung No. 6, Kuching, Sarawak." />
+  <meta name="author" content="The Diaries X Dipsome" />
+
+  <link rel="shortcut icon" href="about-img.png" type="">
+
+  <title>The Diaries X Dipsome | Book A Table</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" type="text/css" href="bootstrap.css" />
+
+  <!-- Owl Carousel -->
+  <link rel="stylesheet" type="text/css"
+    href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+  <!-- Nice Select -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css"
+    integrity="sha512-CruCP+TD3yXzlvvijET8wV5WxxEh5H8P4cmz0RFbKK6FlZ2sYl3AEsKlLPHbniXKSrDdFewhbmBK5skbdsASbQ=="
+    crossorigin="anonymous" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <!-- Custom CSS -->
+  <link href="style.css" rel="stylesheet" />
+
+  <!-- Responsive CSS -->
+  <link href="responsive.css" rel="stylesheet" />
+
+  <style>
+    /* Google Maps Container */
+    .map_container {
+      width: 100%;
+      height: 400px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .map_container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Directions Link */
+    .map-directions {
+      margin-top: 15px;
+      text-align: right;
+    }
+
+    .map-directions a {
+      color: #ffbe33;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .map-directions a:hover {
+      color: #e69c00;
+      text-decoration: underline;
+    }
+
+    /* Mobile Responsive Map */
+    @media (max-width: 768px) {
+      .map_container {
+        height: 320px;
+        margin-top: 25px;
+      }
+
+      .map-directions {
+        text-align: center;
+      }
+    }
+  </style>
+
+</head>
+
+<body class="sub_page">
+
+  <div class="hero_area">
+
+    <div class="bg-box">
+      <img src="hero-bg.jpg" alt="">
+    </div>
+
+    <!-- Header Section -->
+    <header class="header_section">
+      <div class="container">
+
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+
+          <a class="navbar-brand" href="index.html">
+            <span>
+              The Diaries X Dipsome
+            </span>
+          </a>
+
+          <button class="navbar-toggler" type="button"
+            data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+
+            <span></span>
+
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+          <ul class="navbar-nav mx-auto">
+
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="menu.html">Menu</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+
+            <li class="nav-item active">
+              <a class="nav-link" href="book.html">Book Table</a>
+            </li>
+            <li class="nav-item">
+             <a class="nav-link" href="contact&review.html">
+               Contact & Reviews
+    </a>
+</li>
+          </ul>
+              <a class="cart_link" href="#">
+              </a>
+            </div>
+        </nav>
+      </div>
+    </header>
+    <!-- End Header Section -->
+
+  </div>
+
+
+  <!-- Book Section -->
+  <section class="book_section layout_padding">
+
+    <div class="container">
+
+      <div class="heading_container">
+        <h2>
+          Book A Table
+        </h2>
+      </div>
+
+      <div class="row">
+
+        <!-- Booking Form -->
+        <div class="col-md-6">
+
+          <div class="form_container">
+
+            
+<form id="bookingForm">
+
+  <div>
+    <input type="text" id="customerName"
+      class="form-control"
+      placeholder="Your Name"
+      required />
+  </div>
+
+  <div>
+    <input type="tel" id="customerPhone"
+      class="form-control"
+      placeholder="Phone Number"
+      required />
+  </div>
+
+  <div>
+    <input type="email" id="customerEmail"
+      class="form-control"
+      placeholder="Your Email"
+      required />
+  </div>
+
+  <div>
+    <select id="numberOfPersons"
+      class="form-control nice-select wide"
+      required>
+
+      <option value="" disabled selected>
+        How many persons?
+      </option>
+
+      <option value="2">2 Persons</option>
+      <option value="3">3 Persons</option>
+      <option value="4">4 Persons</option>
+      <option value="5+">5+ Persons</option>
+
+    </select>
+  </div>
+
+  <div>
+    <input type="date" id="bookingDate"
+      class="form-control"
+      required />
+  </div>
+
+  <div class="btn_box">
+    <button type="submit">
+      Book Now
+    </button>
+  </div>
+
+</form>
+          </div>
+
+        </div>
+
+
+        <!-- Google Maps Location -->
+        <div class="col-md-6">
+
+          <div class="map_container">
+
+            <iframe
+              src="https://www.google.com/maps?q=10A%2C%20Jalan%20Muhibbah%2C%20Kampung%20No.%206%2C%2093400%20Kuching%2C%20Sarawak%2C%20Malaysia&output=embed"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="The Diaries X Dipsome Location in Kuching">
+            </iframe>
+
+          </div>
+
+          <!-- Google Maps Directions -->
+          <div class="map-directions">
+
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=10A%2C%20Jalan%20Muhibbah%2C%20Kampung%20No.%206%2C%2093400%20Kuching%2C%20Sarawak%2C%20Malaysia&destination_place_id=ChIJ8elcZwCn-zERPWj6SoPIW_M"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              <i class="fa fa-map-marker" aria-hidden="true"></i>
+
+              Get Directions in Google Maps
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+  <!-- End Book Section -->
+
+
+<!-- BOOKING SUCCESS POPUP -->
+
+<div class="booking-modal" id="bookingModal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="popupTitle"
+     aria-hidden="true">
+
+  <div class="booking-modal-content">
+
+    <div class="booking-success-icon">
+      <i class="fa fa-check" aria-hidden="true"></i>
+    </div>
+
+    <h2 id="popupTitle">
+      Thank You!
+    </h2>
+
+    <p class="thank-you-text">
+      Your booking details have been received.
+      We appreciate you choosing The Diaries X Dipsome!
+    </p>
+
+    <div class="booking-details">
+
+      <h4>
+        <i class="fa fa-calendar-check-o"></i>
+        Booking Details
+      </h4>
+
+      <p>
+        <strong>Name:</strong>
+        <span id="confirmName"></span>
+      </p>
+
+      <p>
+        <strong>Phone:</strong>
+        <span id="confirmPhone"></span>
+      </p>
+
+      <p>
+        <strong>Email:</strong>
+        <span id="confirmEmail"></span>
+      </p>
+
+      <p>
+        <strong>Persons:</strong>
+        <span id="confirmPersons"></span>
+      </p>
+
+      <p>
+        <strong>Date:</strong>
+        <span id="confirmDate"></span>
+      </p>
+
+    </div>
+
+    <p class="thank-you-text">
+      We look forward to welcoming you! ♡
+    </p>
+
+    <button type="button"
+      class="booking-close-btn"
+      id="closeBookingPopup">
+      Done
+    </button>
+
+  </div>
+
+</div>
+
+<!-- END BOOKING SUCCESS POPUP -->
+ <!-- Footer Section -->
+  <footer class="footer_section">
+
+    <div class="container">
+
+      <div class="row">
+
+        <!-- Contact Information -->
+        <div class="col-md-4 footer-col">
+
+          <div class="footer_contact">
+
+            <h4>Contact Us</h4>
+
+            <div class="contact_link_box">
+
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=10A%2C%20Jalan%20Muhibbah%2C%20Kampung%20No.%206%2C%2093400%20Kuching%2C%20Sarawak%2C%20Malaysia&destination_place_id=ChIJ8elcZwCn-zERPWj6SoPIW_M"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <i class="fa fa-map-marker" aria-hidden="true"></i>
+
+                <span>
+                  10A, Jalan Muhibbah, Kampung No. 6,
+                  93400 Kuching, Sarawak
+                </span>
+
+              </a>
+
+              <a href="tel:+60189862146">
+
+                <i class="fa fa-phone" aria-hidden="true"></i>
+
+                <span>
+                  Call +60 18-986 2146
+                </span>
+
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Restaurant Information -->
+        <div class="col-md-4 footer-col">
+
+          <div class="footer_detail">
+
+            <a href="index.html" class="footer-logo">
+              The Diaries X Dipsome
+            </a>
+
+            <p>
+              Tempat cerita bermula. Cozy evening spot in
+              Kampung No. 6 serving homestyle Western dishes,
+              signature dim sum mentai, and refreshing drinks.
+            </p>
+
+            <div class="footer_social">
+
+              <a href="https://www.instagram.com/the.diariies/"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <i class="fa fa-instagram" aria-hidden="true"></i>
+
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Opening Hours -->
+        <div class="col-md-4 footer-col">
+
+          <h4>Opening Hours</h4>
+
+          <p>Tuesday – Sunday</p>
+
+          <p>4:30 PM – 11:30 PM</p>
+
+          <p>(Closed on Mondays)</p>
+
+        </div>
+
+      </div>
+
+
+      <!-- Copyright -->
+      <div class="footer-info">
+
+        <p>
+          &copy; <span id="displayYear"></span>
+          All Rights Reserved By The Diaries X Dipsome
+        </p>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+<!-- =========================
+     REQUIRED SCRIPTS
+========================= -->
+
+<script src="jquery-3.4.1.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+
+<script src="bootstrap.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+<script src="https://unpkg.com/isotope-layout@3.0.4/dist/isotope.pkgd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
+
+<script src="custom.js"></script>
+
+<!-- =========================
+     SHOPPING CART JAVASCRIPT
+========================= -->
+
+<script>
+
+  // Load saved cart from browser
+  let cart = [];
+
+  try {
+    cart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+
+    if (!Array.isArray(cart)) {
+      cart = [];
+    }
+  } catch (error) {
+    cart = [];
+  }
+
+  // Add food to cart
+  document.querySelectorAll(".add-to-cart").forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+      const foodBox = this.closest(".box");
+
+      const foodName = foodBox.querySelector("h5").textContent.trim();
+
+      const priceText = foodBox.querySelector("p").textContent;
+
+      // Find price from menu
+      const priceMatch = priceText.match(/RM\s*(\d+(?:\.\d{1,2})?)/i);
+
+      if (!priceMatch) {
+        alert("Sorry, the food price could not be found.");
+        return;
+      }
+
+      const foodPrice = parseFloat(priceMatch[1]);
+
+      // Check existing food
+      const existingFood = cart.find(function(item) {
+        return item.name === foodName;
+      });
+
+      if (existingFood) {
+
+        existingFood.quantity++;
+
+      } else {
+
+        cart.push({
+          name: foodName,
+          price: foodPrice,
+          quantity: 1
+        });
+
+      }
+
+      saveCart();
+
+      alert(foodName + " added to your cart!");
+
+    });
+
+  });
+
+  // Save cart
+  function saveCart() {
+
+    localStorage.setItem("shoppingCart", JSON.stringify(cart));
+
+    displayCart();
+
+  }
+
+  // Display cart
+  function displayCart() {
+
+    const cartItems = document.getElementById("cart-items");
+
+    const cartCount = document.getElementById("cart-count");
+
+    const cartTotal = document.getElementById("cart-total");
+
+    let total = 0;
+
+    let quantityTotal = 0;
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+
+      cartItems.innerHTML =
+        "<p class='text-center'>Your cart is empty.</p>";
+
+    } else {
+
+      cart.forEach(function(item, index) {
+
+        const subtotal = item.price * item.quantity;
+
+        total += subtotal;
+
+        quantityTotal += item.quantity;
+
+        const itemRow = document.createElement("div");
+
+        itemRow.className = "cart-item";
+
+        const itemName = document.createElement("span");
+
+        itemName.className = "cart-item-name";
+
+        itemName.textContent = item.name;
+
+        const itemDetails = document.createElement("span");
+
+        itemDetails.textContent =
+          "RM " + item.price.toFixed(2) +
+          " × " + item.quantity +
+          " = RM " + subtotal.toFixed(2);
+
+        const removeButton = document.createElement("button");
+
+        removeButton.type = "button";
+
+        removeButton.textContent = "Remove";
+
+        removeButton.addEventListener("click", function() {
+
+          removeItem(index);
+
+        });
+
+        itemRow.appendChild(itemName);
+
+        itemRow.appendChild(itemDetails);
+
+        itemRow.appendChild(removeButton);
+
+        cartItems.appendChild(itemRow);
+
+      });
+
+    }
+
+    cartCount.textContent = quantityTotal;
+
+    cartTotal.textContent = total.toFixed(2);
+
+  }
+
+  // Remove one food item
+  function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    saveCart();
+
+  }
+
+  // Clear entire cart
+  function clearCart() {
+
+    if (cart.length === 0) {
+
+      alert("Your cart is already empty.");
+
+      return;
+
+    }
+
+    if (confirm("Are you sure you want to clear your cart?")) {
+
+      cart = [];
+
+      saveCart();
+
+    }
+
+  }
+
+  // Checkout demonstration
+  function checkoutCart() {
+
+    if (cart.length === 0) {
+
+      alert("Your cart is empty. Please add food first.");
+
+      return;
+
+    }
+
+    let orderMessage = "Hello! I would like to order:\n\n";
+
+    let total = 0;
+
+    cart.forEach(function(item) {
+
+      const subtotal = item.price * item.quantity;
+
+      total += subtotal;
+
+      orderMessage +=
+        item.name + " x " + item.quantity +
+        " - RM " + subtotal.toFixed(2) + "\n";
+
+    });
+
+    orderMessage += "\nTotal: RM " + total.toFixed(2);
+
+    alert(orderMessage);
+
+  }
+
+  // Display saved cart when website opens
+  displayCart();
+
+  // Display current year
+  document.getElementById("displayYear").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
